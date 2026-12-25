@@ -1,0 +1,25 @@
+#!/bin/sh
+# Runs ON extender 2 (sent via ssh stdin). Read-only. Wi-Fi keys masked.
+run() { echo; echo "===== $1 ====="; sh -c "$1" 2>&1; }
+{
+run "ubus call system board"
+run "cat /etc/openwrt_release"
+run "date; uptime"
+run "cat /proc/cpuinfo | grep -Ei 'model|hardware|processor' | sort -u; cat /tmp/sysinfo/model 2>/dev/null"
+run "free -m; df -h / /overlay /tmp"
+run "ip -br link; ip -br addr"
+run "ip route; ip -6 route | head -5"
+run "cat /tmp/resolv.conf.d/resolv.conf.auto 2>/dev/null"
+run "iw dev"
+run "iwinfo"
+run "for p in \$(ls /sys/class/ieee80211); do echo == \$p; iw phy \$p info | grep -E 'Band [0-9]|\\* [0-9]+ MHz \\[' | head -40; iw phy \$p info | sed -n '/Supported interface modes/,/Band\\|valid interface/p' | head -14; done"
+run "lsmod | grep -Ei 'ath|qca|nss|mt7|wifi' | awk '{print \$1}'"
+run "uci show network"
+run "uci show wireless"
+run "uci show dhcp"
+run "uci show firewall | grep -E 'zone|forwarding|name=|network=|masq'"
+run "(apk list --installed 2>/dev/null || opkg list-installed 2>/dev/null) | grep -Ei 'wpad|hostapd|relayd|mesh|batman|easymesh|usteer|dawn|adblock|luci-app|tailscale|wireguard|sqm|ksmbd|samba|usb' "
+run "ls /sys/bus/usb/devices 2>/dev/null | head; dmesg | grep -i usb | tail -3"
+run "ping -c2 -W2 1.1.1.1"
+run "logread | tail -n 60"
+} | sed -E "s/(\.key=')[^']*'/\1***MASKED***'/; s/(psk=|key=)[^ ']+/\1***MASKED***/; s/(\"key\": \")[^\"]*\"/\1***MASKED***\"/"

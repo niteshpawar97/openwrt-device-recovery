@@ -1,0 +1,26 @@
+#!/bin/sh
+# Runs ON the OpenWrt router (sent via ssh stdin). Read-only. Wi-Fi keys masked.
+run() { echo; echo "===== $1 ====="; sh -c "$1" 2>&1; }
+{
+run "ubus call system board"
+run "cat /etc/openwrt_release"
+run "date; uptime"
+run "ip addr"
+run "ip route"
+run "ip -6 route"
+run "cat /tmp/resolv.conf.d/resolv.conf.auto 2>/dev/null; echo ---; cat /etc/resolv.conf"
+run "iw dev"
+run "iwinfo"
+run "iw phy | grep -A12 'Supported interface modes'"
+run "wifi status"
+run "uci show network"
+run "uci show wireless"
+run "uci show dhcp"
+run "uci show firewall"
+run "opkg list-installed 2>/dev/null | grep -Ei 'relayd|travelmate|wpad|hostapd|relay|wireguard|tailscale'"
+run "ping -c3 -W2 192.168.1.1"
+run "ping -c3 -W2 1.1.1.1"
+run "nslookup google.com"
+run "logread | tail -n 150"
+run "dmesg | tail -n 80"
+} | sed -E "s/(\.key=')[^']*'/\1***MASKED***'/; s/(psk=|key=)[^ ']+/\1***MASKED***/; s/(\"key\": \")[^\"]*\"/\1***MASKED***\"/"

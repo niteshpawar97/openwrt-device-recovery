@@ -1,0 +1,40 @@
+# Secrets — kabhi commit mat karna
+creds.env
+*creds.env
+*.pem
+*.key
+id_rsa*
+id_ed25519*
+known_hosts
+*.secret
+
+# Device-specific backups (unique + secrets)
+*.bin
+*.img
+*.trx
+*.enc
+config*.xml
+config*.cfg
+*.sha256
+flag_recovery/
+mtd/
+
+# Large binaries / third-party
+*.apk
+*.exe
+*.dll
+*.jar
+*.pack
+*.tar.gz
+*.tgz
+*.zip
+
+# Logs (IP/MAC/serial leak)
+logs/
+*.log
+
+# OS / editor
+.DS_Store
+Thumbs.db
+__pycache__/
+*.pyc
