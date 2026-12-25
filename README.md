@@ -81,7 +81,7 @@ scripts, and findings only. No firmware blobs, no personal data.
 <tr>
 <td><a href="jodu51642-odu/"><code>jodu51642-odu</code></a></td>
 <td>Jio AirFiber outdoor unit (ODU)</td>
-<td>Bring a scrap ODU back to life — discover it and log in from a PC</td>
+<td>Power a scrap ODU via PoE and probe it from a PC — <b>finding:</b> no network login/admin exists (it only pairs with Jio's own IDU); only USB-C / UART debug remain</td>
 </tr>
 
 </table>
