@@ -4,7 +4,7 @@
 
 **A hands-on collection of guides and scripts for rooting, flashing, and reviving home-networking gear.**
 
-Nokia ONTs · JioFiber routers · Jio Set-Top Boxes · Jio AirFiber ODU · OpenWrt Wi-Fi extenders
+Nokia ONTs · JioFiber routers · Jio Set-Top Boxes · OpenWrt Wi-Fi extenders
 
 <br>
 
@@ -78,12 +78,6 @@ scripts, and findings only. No firmware blobs, no personal data.
 <td>Enable network ADB → sideload a custom launcher &amp; apps → remove ads, telemetry &amp; auto-updates</td>
 </tr>
 
-<tr>
-<td><a href="jodu51642-odu/"><code>jodu51642-odu</code></a></td>
-<td>Jio AirFiber outdoor unit (ODU)</td>
-<td>Power a scrap ODU via PoE and probe it from a PC — <b>finding:</b> no network login/admin exists (it only pairs with Jio's own IDU); only USB-C / UART debug remain</td>
-</tr>
-
 </table>
 
 > 💡 Open any project folder and read its `README.md` or `PHASE*.md` — that's the real guide.
@@ -141,12 +135,8 @@ openwrt-device-recovery/
 │   ├── RECOVERY.md
 │   └── RECOVERY_SET_MANIFEST.md
 │
-├── jio-stb-jmsb200a/          Jio STB ADB unlock + debloat
-│   └── README.md
-│
-└── jodu51642-odu/             Jio AirFiber ODU
-    ├── README.md
-    └── scripts/                    discovery (PowerShell)
+└── jio-stb-jmsb200a/          Jio STB ADB unlock + debloat
+    └── README.md
 ```
 
 ---
